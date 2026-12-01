@@ -82,15 +82,19 @@ with st.sidebar:
         reset_chat()
         st.rerun()
     st.toggle("🔊 Read answers aloud", key="tts_on")
-    st.toggle("🎙️ Live voice mode", key="live_on", on_change=_toggle_live,
-              help="Hands-free: just speak and MediAI answers aloud. Turn it off to stop.")
-    if ss.get("live_on"):
-        _p = ss.get("robot_proc")
-        if _p is not None and _p.poll() is not None:
-            st.warning("Voice mode stopped unexpectedly. Check the terminal for the error, "
-                       "then turn the switch off and on again.")
-        else:
-            st.caption("🎤 Listening... speak your question. Turn the switch off to stop.")
+    if cfg.ENABLE_LOCAL_ROBOT:
+        st.toggle("🎙️ Live voice mode", key="live_on", on_change=_toggle_live,
+                  help="Desktop-only hands-free microphone and speaker mode.")
+        if ss.get("live_on"):
+            _p = ss.get("robot_proc")
+            if _p is not None and _p.poll() is not None:
+                st.warning("Voice mode stopped unexpectedly. Check the terminal for the error, "
+                           "then turn the switch off and on again.")
+            else:
+                st.caption("🎤 Listening... speak your question. Turn the switch off to stop.")
+    else:
+        st.caption("🎤 To ask by voice, use the Voice question uploader below. "
+                   "Hands-free microphone mode is available only in the local desktop setup.")
     for c in db.list_chats(ss.sid):
         a, b = st.columns([5, 1])
         if a.button(c["title"], key="o" + c["id"], use_container_width=True):

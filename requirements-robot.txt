@@ -1,0 +1,6 @@
+# Optional desktop-only dependencies for robot.py (microphone + local speaker).
+# Do not install this file on Streamlit Community Cloud.
+-r requirements.txt
+numpy
+pygame==2.6.1
+sounddevice

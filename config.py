@@ -65,6 +65,9 @@ MODEL = _get("GROQ_MODEL", "openai/gpt-oss-20b")
 VISION_MODEL = _get("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
 AUDIO_MODEL = _get("GROQ_AUDIO_MODEL", "whisper-large-v3-turbo")
 
+# Hands-free microphone/speaker mode is desktop-only and disabled by default.
+ENABLE_LOCAL_ROBOT = _get("ENABLE_LOCAL_ROBOT", "false").lower() in {"1", "true", "yes", "on"}
+
 MAX_DAILY_REQUESTS = int(_get("MAX_DAILY_REQUESTS", "500"))  # global cost cap
 RETENTION_DAYS = int(_get("RETENTION_DAYS", "30"))           # auto-delete old chats
 DB_PATH = _get("DB_PATH", "mediai.db")

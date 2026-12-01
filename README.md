@@ -15,7 +15,7 @@ The model IDs can be changed in `.env` or Streamlit Secrets. The image model is 
 
 ## Run on Windows (VS Code)
 
-1. Install Python 3.11+ and VS Code.
+1. Install Python 3.11+ and VS Code for the desktop app.
 2. Create a Groq API key from <https://console.groq.com/keys>.
 3. Open the project folder in VS Code → Terminal → New Terminal (PowerShell):
 
@@ -71,6 +71,20 @@ Never paste the key into `app.py`, `ai_service.py`, GitHub, screenshots, or chat
 - Voice questions are transcribed with Groq Whisper, then the transcript is sent to the text model.
 - PDF and TXT attachments are processed locally; only extracted text is sent to Groq. PDFs that contain only scanned images need to be uploaded as page images instead.
 - TTS (reading answers aloud) continues to use the existing `gTTS` package.
+
+
+### Optional desktop hands-free robot mode
+
+`robot.py` uses your own computer microphone and speaker. It is not suitable for Streamlit Community Cloud, because the cloud server cannot access a visitor's local microphone or speakers. The hosted app instead supports voice questions through the built-in **Voice question** uploader.
+
+To enable hands-free mode on a local Windows desktop only:
+
+1. Use Python 3.11 or 3.12.
+2. Install the optional packages with `pip install -r requirements-robot.txt`.
+3. Set `ENABLE_LOCAL_ROBOT=true` in your local `.env` file.
+4. Restart Streamlit.
+
+Do not add `ENABLE_LOCAL_ROBOT=true` to Streamlit Cloud Secrets.
 
 ## Deploy publicly (Streamlit Community Cloud)
 

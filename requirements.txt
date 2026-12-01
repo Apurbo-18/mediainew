@@ -3,6 +3,3 @@ groq>=0.11.0
 python-dotenv>=1.0
 pypdf>=5.0
 gTTS
-numpy
-pygame
-sounddevice
